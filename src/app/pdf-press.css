@@ -1,0 +1,272 @@
+#pdf-page .pdf-desk {
+  --desk-accent: #d8b8f5;
+  --field: #17151b;
+}
+.pdf-desk .desk-card.workspace {
+  border-color: #45404a;
+  background: #1c1b1e;
+}
+.pdf-proof-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 34%);
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  min-height: 158px;
+  padding: 0;
+  border: 1px solid #696170;
+  border-radius: 7px;
+  color: #f6effa;
+  background: linear-gradient(108deg, #27232b 8%, #29252f 54%, #37303c 100%);
+}
+.pdf-proof-picker:hover,
+#drop-zone.dragging .pdf-proof-picker {
+  border-color: #d2aaf0;
+}
+.pdf-proof-copy {
+  align-self: center;
+  padding: 21px 10px 21px clamp(17px, 3.4vw, 34px);
+  min-width: 0;
+}
+.pdf-proof-copy > strong {
+  display: block;
+  font: 500 clamp(22px, 3vw, 34px)/1.15 var(--display);
+  letter-spacing: -0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-proof-copy > span:nth-child(2) {
+  display: block;
+  color: #c3bbc9;
+  font: 11px/1.55 var(--mono);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.pdf-proof-copy .document-browse {
+  display: inline-flex;
+  margin-top: 17px;
+  border-bottom: 1px solid #8b709e;
+  padding-bottom: 3px;
+}
+.pdf-proof-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 158px;
+  background: repeating-linear-gradient(132deg, transparent 0 8px, #cbacd80c 8px 9px);
+}
+.pdf-paper-stock {
+  position: relative;
+  display: block;
+  width: 89px;
+  aspect-ratio: 0.76;
+  background: #f0e6f0;
+  box-shadow:
+    2px 2px #6c6074,
+    4px 4px #c4b4c9,
+    6px 6px #61586c,
+    9px 10px #a39ba8,
+    11px 13px 15px #120e1459;
+  transform: perspective(420px) rotateY(-16deg) rotateZ(9deg) skewY(-3deg);
+  transition: transform 0.24s ease-out;
+}
+.pdf-proof-picker:hover .pdf-paper-stock {
+  transform: perspective(420px) rotateY(-9deg) rotateZ(5deg) skewY(-2deg);
+}
+.pdf-paper-stock.has-page {
+  box-shadow:
+    2px 2px #74697b,
+    4px 4px #bfb4c3,
+    6px 6px #645d68,
+    8px 9px #a39ba8,
+    13px 15px 20px #120e1469;
+}
+#pdf-proof-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#pdf-proof-img canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+.pdf-specimen {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #82758b;
+  color: #4e4357;
+  background: linear-gradient(
+    90deg,
+    transparent calc(100% - 7px),
+    #c4b7ca calc(100% - 7px),
+    transparent calc(100% - 6px)
+  );
+}
+.pdf-specimen b {
+  display: block;
+  position: absolute;
+  top: 1%;
+  left: 5%;
+  font:
+    italic 47px/0.96 Georgia,
+    serif;
+  letter-spacing: -0.15em;
+}
+.pdf-specimen i {
+  position: absolute;
+  inset: 47% 10% 14%;
+  overflow: hidden;
+  background:
+    repeating-radial-gradient(ellipse at 73% 145%, #6e5d78 0px 0.7px, transparent 1.5px 3px),
+    repeating-radial-gradient(ellipse at 24% -55%, #846f8d 0px 0.65px, transparent 1.1px 4px);
+}
+.pdf-specimen u {
+  position: absolute;
+  left: 9%;
+  right: 10%;
+  bottom: 6%;
+  height: 3px;
+  border-block: 1px solid #9a8ba3;
+}
+.pdf-reg {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  opacity: 0.8;
+  background:
+    linear-gradient(#ac9eb5, #ac9eb5) center/1px 100% no-repeat,
+    linear-gradient(#ac9eb5, #ac9eb5) center/100% 1px no-repeat;
+}
+.pdf-reg-top {
+  top: 14%;
+  left: 6%;
+}
+.pdf-reg-bottom {
+  right: 9%;
+  bottom: 12%;
+}
+.pdf-manuscript {
+  position: relative;
+}
+.pdf-desk .pdf-manuscript textarea {
+  min-height: 102px;
+  padding: 11px 17px;
+  font:
+    17px/26px Georgia,
+    serif;
+  color: #eee6f2;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 25px, #81728b33 25px 26px) 0 12px / 100% 26px,
+    #19171c;
+}
+.pdf-desk .pdf-manuscript textarea::placeholder {
+  font-style: italic;
+  color: #a79cab;
+}
+#pdf-processing {
+  overflow: hidden;
+  border: 1px solid #66516e;
+  border-radius: 8px;
+  background: #19171d;
+}
+.pdf-press-head,
+.pdf-press-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  min-width: 0;
+}
+.pdf-press-head {
+  border-bottom: 1px solid #463b4c;
+  color: #c4accd;
+}
+.pdf-press-head strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 12px var(--mono);
+}
+#pdf-scene {
+  width: 100%;
+  height: clamp(200px, 34vw, 300px);
+  background: radial-gradient(ellipse at 61% 48%, #38303e, #201c25 64%, #19171e);
+}
+.pdf-press-foot {
+  justify-content: space-between;
+  border-top: 1px solid #463b4c;
+  color: #e6d8eb;
+  font: 500 14px/1.45 var(--display);
+}
+#pdf-cancel {
+  color: #f0e9f3;
+  border-color: #6a5e71;
+  background: #29252d;
+}
+@media (max-width: 520px) {
+  .pdf-proof-picker {
+    grid-template-columns: minmax(0, 1fr) 31%;
+    min-height: 136px;
+  }
+  .pdf-proof-art {
+    min-height: 136px;
+  }
+  .pdf-paper-stock {
+    width: min(65%, 72px);
+  }
+  .pdf-specimen {
+    inset: 4px;
+  }
+  .pdf-specimen b {
+    font-size: clamp(23px, 7vw, 38px);
+  }
+  .pdf-proof-copy {
+    padding: 14px;
+  }
+  .pdf-proof-copy > span:nth-child(2) {
+    font-size: 10px;
+  }
+  .pdf-proof-copy .document-browse {
+    margin-top: 13px;
+  }
+  .pdf-reg {
+    width: 8px;
+    height: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdf-paper-stock {
+    transition: none;
+  }
+  .pdf-proof-picker:hover .pdf-paper-stock {
+    transform: perspective(420px) rotateY(-16deg) rotateZ(9deg) skewY(-3deg);
+  }
+}
+#pdf-action-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+}
+#pdf-action-row .primary {
+  min-width: 174px;
+  min-height: 45px;
+}
+@media (max-width: 590px) {
+  #pdf-action-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  #pdf-action-row .primary {
+    width: 100%;
+    min-width: 0;
+  }
+}

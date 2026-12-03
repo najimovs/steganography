@@ -1,0 +1,72 @@
+.document-desk {
+  --accent: var(--desk-accent);
+  --field: #141516;
+  --field-border: #545459;
+}
+.document-desk .workspace :is(textarea:focus-visible, .password-wrap:focus-within) { border-color: var(--desk-accent); outline-color: var(--desk-accent); }
+.document-desk .document-drop { margin-top: 8px; }
+.document-picker {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 90px;
+  gap: 15px;
+  padding: 15px 18px;
+  border: 1px dashed #55575d;
+  border-radius: 8px;
+  background: #171819;
+  color: var(--ink);
+  text-align: left;
+}
+.document-picker:hover, .document-drop.dragging .document-picker {
+  border-color: var(--desk-accent);
+  background: color-mix(in srgb, var(--desk-accent) 6%, #171819);
+}
+.document-file-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 49px;
+  height: 53px;
+  overflow: hidden;
+  color: var(--desk-accent);
+  background: color-mix(in srgb, var(--desk-accent) 9%, #191a1d);
+  border: 1px solid color-mix(in srgb, var(--desk-accent) 25%, #242528);
+  border-radius: 5px;
+}
+.document-file-icon svg { width: 23px; height: 23px; }
+.document-file-icon img { width: 100%; height: 100%; object-fit: cover; }
+.document-picker .file-info strong { font-family: var(--display); font-size: 15px; color: #f3f1f3; }
+.document-picker .file-info span { font: 12px/1.5 var(--mono); color: #aaa8ab; }
+.document-browse { display: inline-flex; align-items: center; gap: 7px; color: var(--desk-accent); font-size: 12px; font-weight: 600; }
+.document-browse svg { width: 15px; height: 15px; }
+.document-options { display: inline-flex; align-items: center; padding: 2px; border: 1px solid #414044; border-radius: 5px; gap: 1px; }
+.document-options button { border: 0; border-radius: 3px; background: transparent; color: #c9c6c9; padding: 6px 12px; min-height: 29px; font-size: 12px; }
+.document-options button[aria-pressed="true"] { color: var(--desk-accent); background: color-mix(in srgb, var(--desk-accent) 11%, #202023); }
+.document-desk .desk-preview { overflow: hidden; border: 1px solid #3e3e43; border-radius: 8px; background: #18191a; }
+.document-desk .desk-preview > summary { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 15px; color: #e3e0e3; list-style: none; font: 550 14px var(--display); }
+.document-desk .desk-preview > summary::-webkit-details-marker { display: none; }
+.document-desk .desk-preview > summary:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: -3px; }
+.document-desk .desk-preview > summary > i { color: var(--desk-accent); }
+.document-desk .desk-preview > summary small { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b5b1b5; font: 11px var(--mono); }
+.document-desk .desk-preview > summary > span { white-space: nowrap; }
+.document-chevron { transition: transform .15s ease-out; }
+.document-desk .desk-preview[open] .document-chevron { transform: rotate(90deg); }
+.document-desk .stage { min-height: 300px; height: min(66vh, 600px); flex: none; }
+.document-desk .preview:fullscreen .stage { flex: 1; }
+.document-image-preview { display: grid; place-items: center; padding: 18px; background: #101113; }
+.document-image-preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(58vh, 540px); object-fit: contain; }
+.document-desk .toolbar { min-height: 44px; gap: 8px; background: #1b1b1d; }
+.document-desk .toolbar > span:only-child, #payload-preview-size { margin-left: auto; }
+.document-desk .desk-download { min-height: 42px; padding-inline: 15px; color: #191719; border-color: var(--desk-accent); background: var(--desk-accent); }
+.document-desk .feedback[data-kind="success"] { border-color: color-mix(in srgb, var(--desk-accent) 39%, #262528); background: color-mix(in srgb, var(--desk-accent) 7%, #1d1c1f); color: #f3eff3; }
+@media (max-width: 550px) {
+  .document-picker { gap: 10px; min-height: 80px; padding: 10px; }
+  .document-file-icon { width: 36px; height: 42px; }
+  .document-picker .file-info span { font-size: 10px; }
+  .document-browse { font-size: 11px; }
+  .document-browse svg { display: none; }
+  .document-desk .desk-preview > summary small { max-width: 34%; }
+  .document-desk .toolbar { padding-inline: 8px; }
+}

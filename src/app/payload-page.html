@@ -1,0 +1,87 @@
+<div class="task-desk document-desk payload-desk" data-tool="payload">
+  <header class="desk-heading payload-heading">
+    <div>
+      <h1 class="desk-title" id="payload-workspace-heading" tabindex="-1"><span id="payload-title-action">Hide a </span><em>payload.</em></h1>
+      <p id="payload-description">Encrypt text or a file inside an image and save it as a PNG.</p>
+    </div>
+    <div class="desk-mode" role="group" aria-label="Payload operation">
+      <button id="payload-embed-mode" type="button" aria-pressed="true"><i data-icon="lock"></i>Hide</button>
+      <button id="payload-extract-mode" type="button" aria-pressed="false"><i data-icon="unlock"></i>Recover</button>
+    </div>
+  </header>
+  <section class="workspace desk-card payload-console" aria-label="Keyed payload editor">
+    <form id="payload-form" autocomplete="off">
+      <div class="payload-carrier" id="payload-cover-drop">
+        <button type="button" id="payload-cover-browse" class="payload-map-picker" aria-labelledby="payload-cover-label payload-cover-name payload-cover-action" aria-describedby="payload-cover-meta">
+          <span class="payload-map-bar"><span id="payload-cover-label">Cover image</span><i id="payload-cover-icon" data-icon="scan"></i></span>
+          <span class="payload-map-display">
+            <canvas aria-hidden="true" id="payload-cover-map"></canvas>
+            <img id="payload-cover-thumb" alt="" hidden>
+          </span>
+          <span class="payload-carrier-caption">
+            <span class="payload-file-caption"><strong id="payload-cover-name">Choose an image</strong><small id="payload-cover-meta">PNG, JPEG or WebP</small></span>
+            <span id="payload-cover-action" class="payload-browse">Browse <i data-icon="folder"></i></span>
+          </span>
+        </button>
+        <input type="file" id="payload-cover-file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+      </div>
+      <div class="payload-controls">
+        <div class="desk-section" id="payload-content">
+          <div class="label-row">
+            <label class="desk-label" id="payload-content-label" for="payload-text">Secret text</label>
+            <div class="document-options" role="group" aria-label="Payload type">
+              <button type="button" id="payload-text-mode" aria-pressed="true">Text</button>
+              <button type="button" id="payload-file-mode" aria-pressed="false">File</button>
+            </div>
+          </div>
+          <textarea id="payload-text" rows="3" spellcheck="false" placeholder="Write the text to hide…"></textarea>
+          <div class="document-drop" id="payload-file-drop" hidden>
+            <button id="payload-file-browse" type="button" class="document-picker" aria-labelledby="payload-content-label payload-filename payload-file-action">
+              <span class="document-file-icon"><i data-icon="file"></i></span>
+              <span class="file-info"><strong id="payload-filename">Choose a file</strong><span id="payload-file-meta">Any file type</span></span>
+              <span class="document-browse" id="payload-file-action">Browse</span>
+            </button>
+            <input type="file" id="payload-file" hidden>
+          </div>
+          <div id="payload-capacity-meter" hidden>
+            <div class="capacity-track" aria-hidden="true"><span id="payload-usage"></span></div>
+            <div class="capacity-caption"><span id="payload-size-label">Text size / capacity</span><strong id="payload-capacity"></strong></div>
+          </div>
+        </div>
+        <div class="desk-section">
+          <label class="desk-label" for="payload-key">Secret key</label>
+          <div class="password-wrap"><i data-icon="key"></i><input id="payload-key" type="password" autocomplete="off" required placeholder="Choose a key"><button id="payload-reveal" type="button" class="icon-button" aria-label="Show key" aria-pressed="false"><i data-icon="eye"></i></button></div>
+        </div>
+        <button type="submit" id="payload-submit" class="primary" disabled><i data-icon="lock"></i><span>Hide payload</span></button>
+      </div>
+    </form>
+    <section id="payload-processing" class="payload-processing" aria-labelledby="payload-operation-title" hidden>
+      <div class="payload-process-heading">
+        <div><h2 id="payload-operation-title" tabindex="-1">Hiding payload</h2><p id="payload-phase" role="status" aria-live="polite">Reading the carrier</p></div>
+        <button type="button" id="payload-cancel" class="minor-button">Cancel</button>
+      </div>
+      <div class="payload-process-display"><img id="payload-scene-still" alt=""><div id="payload-scene" aria-hidden="true"></div></div>
+      <div class="payload-scene-caption"><span id="payload-scene-source">Text payload</span><span>Placement illustration</span></div>
+    </section>
+    <div id="payload-feedback" class="feedback" tabindex="-1" role="status" aria-live="polite" hidden></div>
+    <div id="payload-download-actions" class="result-actions" hidden>
+      <a id="payload-download" class="minor-button desk-download" download><i data-icon="download"></i><span>Download PNG</span></a>
+      <button id="payload-open-result" type="button" class="text-button">Recover from this PNG</button>
+    </div>
+    <div id="payload-recovered-field" class="desk-section" hidden>
+      <label class="desk-label" for="payload-recovered">Recovered text</label>
+      <textarea id="payload-recovered" rows="4" readonly spellcheck="false"></textarea>
+    </div>
+  </section>
+  <details class="desk-preview" id="payload-preview-disclosure" hidden>
+    <summary><i data-icon="preview"></i><span>Image preview</span><small id="payload-preview-format"></small><i class="document-chevron" data-icon="right"></i></summary>
+    <div class="document-image-preview"><img id="payload-preview" alt="" hidden></div>
+    <div class="toolbar">
+      <div role="group" aria-label="Image to preview" class="document-options" id="payload-preview-options" hidden>
+        <button type="button" id="payload-view-cover" aria-pressed="true">Cover</button>
+        <button type="button" id="payload-view-output" aria-pressed="false" hidden>Output PNG</button>
+      </div>
+      <span id="payload-preview-size"></span>
+    </div>
+  </details>
+</div>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; object-src 'none'; form-action 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="Hide text or files inside images and messages inside PDFs, locally in your browser.">
+  <title>steganolab · Overview</title>
+  <link rel="icon" type="image/svg+xml" href="./leaf.svg">
+</head>
+<body>
+  <header class="masthead"><div class="head-inner">
+    <a class="brand" href="#/" aria-label="steganolab home"><img src="./leaf.svg" width="32" height="32" alt=""><span>steganolab</span></a>
+    <nav class="workspace-nav" aria-label="Workspaces">
+      <a href="#/" data-route="home">Overview</a>
+      <a href="#/pdf" data-route="pdf">PDF</a>
+      <a href="#/image" data-route="image">Images</a>
+      <a href="#/payload" data-route="payload">Payload</a>
+    </nav>
+    <button type="button" class="guide-button" id="guide-open" aria-label="Quick guide"><i data-icon="book"></i> <span>Quick guide</span></button>
+  </div></header>
+  <main>
+    <div id="route-status" role="status" hidden></div>
+    <div id="home-page" hidden></div>
+    <div id="pdf-page" hidden></div>
+    <div id="image-page" hidden></div>
+    <div id="payload-page" hidden></div>
+    <footer>
+      <span><i data-icon="shield"></i> Files and keys stay on this device.</span>
+      <span>
+        by the Lazy Freshmen, CAU
+        <a href="https://github.com/najimovs/steganography" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub</a>
+      </span>
+      <span>Argon2id <b>·</b> AES-256-GCM</span>
+    </footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">Quick guide</h2><button id="guide-close" class="icon-button" type="button" aria-label="Close guide"><i data-icon="close"></i></button></div>
+    <div data-guide="home" hidden>
+      <h3>Explore the layers</h3><p>Scroll through the three simulations to see how an image or message becomes part of its carrier.</p>
+      <h3>Try it with your files</h3><p>Open the workspace from its banner. Choose a carrier file, enter the data to hide, and save the result. The original password or key lets you recover the hidden data.</p>
+    </div>
+    <div id="pdf-guide" data-guide="pdf" hidden>
+      <h3>Embed a message</h3><p>Use the sample or browse for a PDF. Enter your text and password, then choose <strong>Hide message</strong>. Download the resulting PDF.</p>
+      <h3>Recover a message</h3><p>Choose <strong>Recover</strong>, open the resulting PDF, and enter the same password. The recovered text appears in the workspace.</p>
+      <h3>Keep the original file bytes</h3><p>Printing to PDF, optimizing, or re-saving can erase the message. The file can grow, and an inspection of its compressed data can reveal that it contains an embedded message.</p>
+      <h3>Supported documents</h3><p>Use a PDF up to 64 MiB with Flate-compressed page content. Classic cross-reference tables and modern PDFs with cross-reference and object streams are supported. Signed, encrypted, linearized, incrementally saved, and hybrid-reference PDFs are unsupported. Capacity is measured in UTF-8 bytes.</p>
+    </div>
+    <div id="image-guide" data-guide="image" hidden>
+      <h3>Hide an image</h3><p>Choose a cover image (A) and the image to hide (B). Check that B fits, enter a password, then choose <strong>Hide image</strong>. Once the pixels have merged and the file is ready, download the PNG.</p>
+      <h3>Recover an image</h3><p>Choose <strong>Recover</strong>, open the saved PNG, and enter the original password. Download the recovered image in its original format.</p>
+      <h3>Choose a cover with enough space</h3><p>Only fully opaque pixels carry data. A larger cover or a smaller file for B can help. Keep the downloaded PNG at its original size. Resizing, filtering, or saving it as JPEG can erase the hidden image.</p>
+    </div>
+    <div id="payload-guide" data-guide="payload" hidden>
+      <h3>Hide text or a file</h3><p>Choose a PNG, JPEG, or WebP cover. Enter a message or select a file, then enter a secret key. The key encrypts the payload and determines which pixels carry it. Download the resulting PNG.</p>
+      <h3>Recover the payload</h3><p>Choose <strong>Recover</strong>, open the saved PNG, and enter the same key. Recovered text appears on the page. For a file, use the download button to save its original bytes.</p>
+      <h3>Keep the exported PNG intact</h3><p>Only fully opaque pixels provide space. A larger cover can hold a larger payload. Resizing the image or converting it to JPEG can erase the payload.</p>
+    </div>
+  </dialog>
+  <script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+:root {
+  --display: "Space Grotesk Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --shell-width: min(1280px, calc(100% - clamp(36px, 8vw, 128px)));
+}
+body { background: #101211; }
+.masthead { border-bottom: 1px solid #30352e; background: #111411; }
+.head-inner, main { width: var(--shell-width); margin-inline: auto; }
+.head-inner { height: 72px; display: flex; align-items: center; gap: clamp(26px, 4.5vw, 72px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #f3f5ee; font: 650 25px/1 var(--display); letter-spacing: -.07em; text-decoration: none; }
+.brand img { width: 33px; height: 33px; }
+.workspace-nav { display: flex; align-self: stretch; align-items: stretch; gap: clamp(14px, 2.3vw, 36px); }
+.workspace-nav a { display: flex; align-items: center; position: relative; padding: 0 2px; color: #a8afa5; font: 500 14px/1 var(--display); text-decoration: none; }
+.workspace-nav a:hover, .workspace-nav a[aria-current=page] { color: #e7f4d8; }
+.workspace-nav a[aria-current=page]::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+.guide-button { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #40463c; background: #1b1f1a; color: #dde3d6; border-radius: 7px; font: 500 13px/1 var(--display); }
+.guide-button:hover { border-color: #819275; }
+.guide-button [data-icon] svg { width: 15px; height: 15px; }
+footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid #323630; margin-top: 28px; padding: 19px 0 24px; font-size: 12px; color: #a5ada0; }
+footer span { display: inline-flex; align-items: center; gap: 7px; }
+footer span:last-child { font: 11px var(--mono); }
+footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: #c7d5bc; text-underline-offset: 3px; }
+footer a:hover, footer a:focus-visible { color: var(--accent); }
+footer b { font-weight: 400; color: #748367; }
+footer [data-icon] svg { width: 15px; height: 15px; color: #aabd9c; }
+#route-status { margin: 48px 0; color: var(--ink-muted); }
+.dialog-head h2 { font-family: var(--display); }
+@media (max-width: 620px) {
+  .head-inner { height: auto; display: grid; grid-template-columns: 1fr auto; gap: 0; padding-top: 12px; }
+  .brand { font-size: 22px; justify-self: start; }
+  .brand img { width: 29px; height: 29px; }
+  .workspace-nav { grid-column: 1 / -1; grid-row: 2; height: 42px; gap: 24px; }
+  .guide-button { grid-column: 2; grid-row: 1; }
+  .workspace-nav a { font-size: 13px; }
+}
+.scene-surface { position: absolute; inset: 0; }
+.scene-unavailable { display: grid; place-items: center; color: var(--ink-muted); font: 13px var(--mono); }
